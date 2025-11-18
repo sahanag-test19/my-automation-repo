@@ -1,0 +1,375 @@
+{
+  "name": "Sahana -Testcases",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -144,
+        0
+      ],
+      "id": "b8569ef7-5f4a-433d-be54-a63ffdf7cab0",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-3.5-turbo",
+          "mode": "list",
+          "cachedResultName": "GPT-3.5-TURBO"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=You are a QA assistant. When given a prompt, return a test case in this exact format:\nTestname:\nTitle:\nDescription: \nPreconditions:\nPriority:\nTest Steps:\nExpected Result:\n\nTestcase: {{ $json[\"prompt\"] }}\n\n",
+              "role": "system"
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        512,
+        0
+      ],
+      "id": "3e632a3f-36da-49c1-abd1-55dd6507dfdf",
+      "name": "OpenAI",
+      "credentials": {
+        "openAiApi": {
+          "id": "Rqdn8j1Ot33nbRlU",
+          "name": "OpenAi account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "//Loop over all input items and process each one\nconst inputItems = $input.all();\nconst results = [];\nfor (const item of inputItems) {\n  const content = item.json.message?.content || {};\n  const result = {\n    Timestamp: new Date().toISOString(),\n    Testname: content.Testname || \"N/A\",\n    Title: content.Title || \"N/A\",\n    Description: content.Description || \"N/A\",\n    Preconditions: content.Preconditions || \"N/A\",\n    \"Test Steps\": content[\"Test Steps\"] || \"N/A\",\n    \"Expected Result\": content[\"Expected Result\"] || \"N/A\",\n    Priority: content.Priority || \"N/A\",\n  };\n  results.push({ json: result });\n}\nreturn results;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1152,
+        0
+      ],
+      "id": "37b4749b-b20b-4c3f-bb60-ec314b997bb3",
+      "name": "Code"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1xT_oEdQtFJzKyv7d9nF3qZ_yzd7CYUHCQ0jprHdj4Xg",
+          "mode": "list",
+          "cachedResultName": "TestCases",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xT_oEdQtFJzKyv7d9nF3qZ_yzd7CYUHCQ0jprHdj4Xg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xT_oEdQtFJzKyv7d9nF3qZ_yzd7CYUHCQ0jprHdj4Xg/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Timestamp": "={{ $json.Timestamp }}",
+            " Title": "={{ $json.Title }}",
+            "Description": "={{ $json.Description }}",
+            "Preconditions": "={{ $json.Preconditions }}",
+            "Priority": "={{ $json.Priority }}",
+            " Test Steps ": "={{ $json['Test Steps'] }}",
+            " Expected Result": "={{ $json['Expected Result'] }}",
+            "Testname": "={{ $json.Testname }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Timestamp",
+              "displayName": "Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Testname",
+              "displayName": "Testname",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": " Title",
+              "displayName": " Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Description",
+              "displayName": "Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Preconditions",
+              "displayName": "Preconditions",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Priority",
+              "displayName": "Priority",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": " Test Steps ",
+              "displayName": " Test Steps ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": " Expected Result",
+              "displayName": " Expected Result",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        1392,
+        0
+      ],
+      "id": "bb189888-c0e9-4cd6-8514-f6939b901041",
+      "name": "Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "54azouyF93JaZDrD",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "167939f3-8b22-4fe0-96cb-43142ee4c4e1",
+              "name": "prompt",
+              "value": "=Generate 5 positive testcases for website \nfooter ",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        192,
+        -160
+      ],
+      "id": "0cc226ec-91c7-49bf-8df9-818de9d76564",
+      "name": "Set Test Prompt"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "167939f3-8b22-4fe0-96cb-43142ee4c4e1",
+              "name": "prompt",
+              "value": "Generate negativ testcases for website footer",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        192,
+        0
+      ],
+      "id": "17ba723c-faca-441c-9d75-7f7968370982",
+      "name": "Set Test Prompt1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "167939f3-8b22-4fe0-96cb-43142ee4c4e1",
+              "name": "prompt",
+              "value": "generate functional  testcases for website footer",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        192,
+        192
+      ],
+      "id": "31c4d233-83b4-4464-8701-3d9f1884286d",
+      "name": "Set Test Prompt2"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        848,
+        0
+      ],
+      "id": "f6cc3100-2435-448e-86f8-f5b4a59a9014",
+      "name": "Wait",
+      "webhookId": "5cb6da9f-d61d-4b81-92ef-da34c4b5383f"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Set Test Prompt",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Set Test Prompt1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Set Test Prompt2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Test Prompt": {
+      "main": [
+        [
+          {
+            "node": "OpenAI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Test Prompt1": {
+      "main": [
+        [
+          {
+            "node": "OpenAI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Test Prompt2": {
+      "main": [
+        [
+          {
+            "node": "OpenAI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "07773b1f-b9a5-4400-945d-8bb6b3b9d38b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "9b9b4987b0e23c1527d9352ed7fa09c41306f451771c0231fe736fddcdc3b827"
+  },
+  "id": "5gfvt8IyyN73dKH7",
+  "tags": []
+}

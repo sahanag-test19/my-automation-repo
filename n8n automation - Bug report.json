@@ -1,0 +1,279 @@
+{
+  "name": "SG-Bug report",
+  "nodes": [
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7bfbe7b9-8b81-452d-aa4e-dc6c56a6ea58",
+              "name": "bug_brief",
+              "value": "\"Learn more\" CTA button is missingon home page",
+              "type": "string"
+            },
+            {
+              "id": "08451a8e-bb07-49dd-8d04-d237e411126b",
+              "name": "screenshot_url",
+              "value": "https://www.dropbox.com/scl/fi/vo16kvspq508ursfhkxkx/2493.jpg?rlkey=hpdx4ghe8g0cbw5luekb60oep&st=7wwil3ou&dl=0",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -416,
+        0
+      ],
+      "id": "33b79d7b-be13-42a9-8419-9a00d61db6af",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-3.5-turbo",
+          "mode": "list",
+          "cachedResultName": "GPT-3.5-TURBO"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Format the following bug brief into a JSON object with:\n\n- description: a one-line summary\n- priority: critical / high / medium / low\n- status: always \"todo\"\n- environment: always \"ipad pro\"\n- expected_result: what should have happened\n- actual_result: what actually happened\n- steps_to_reproduce: clear list of steps to recreate the issue\n- attachment: a screenshot URL if provided, else null\n\n\n\nBug: {{ $json[\"bug_brief\"] }}\n{{ $json[\"screenshot_url\"] ? 'attachment: ' + $json[\"screenshot_url\"] : 'attachment: null' }}\n\n\n"
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        32,
+        0
+      ],
+      "id": "43bd3c74-6fb1-4b06-8c4d-9cfabc046fa1",
+      "name": "OpenAI",
+      "credentials": {
+        "openAiApi": {
+          "id": "Rqdn8j1Ot33nbRlU",
+          "name": "OpenAi account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1Ufqr-CUGl1zB2SZfWB55XP2yzvqfxTVe10KQEilXf4U",
+          "mode": "list",
+          "cachedResultName": "Testing Bug report",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Ufqr-CUGl1zB2SZfWB55XP2yzvqfxTVe10KQEilXf4U/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Test Issues",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Ufqr-CUGl1zB2SZfWB55XP2yzvqfxTVe10KQEilXf4U/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "description ": "={{ $json.message.content.description }}",
+            "priority": "={{ $json.message.content.priority }}",
+            "status": "={{ $json.message.content.status }}",
+            "expected_result": "={{ $json.message.content.expected_result }}",
+            "actual_result": "={{ $json.message.content.actual_result }}",
+            "steps_to_reproduce": "={{ $json.message.content.steps_to_reproduce[0] }}\n\n{{ $json.message.content.steps_to_reproduce[1] }}\n\n{{ $json.message.content.steps_to_reproduce[2] }}\n\n\n",
+            "environment": "={{ $json.message.content.environment }}",
+            "attachment": "={{ $json.message.content.attachment }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "description ",
+              "displayName": "description ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "priority",
+              "displayName": "priority",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "environment",
+              "displayName": "environment",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "expected_result",
+              "displayName": "expected_result",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "actual_result",
+              "displayName": "actual_result",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "steps_to_reproduce",
+              "displayName": "steps_to_reproduce",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "attachment",
+              "displayName": "attachment",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        400,
+        0
+      ],
+      "id": "b6b5218e-3b88-4ae0-9b2a-ac650b52598e",
+      "name": "Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "54azouyF93JaZDrD",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -656,
+        0
+      ],
+      "id": "e5623c11-9210-42a3-bf6e-5ce01c98943e",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "amount": 10
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -208,
+        0
+      ],
+      "id": "99101b35-6b70-46ed-adb0-c248dd7eee30",
+      "name": "Wait",
+      "webhookId": "dd1006a8-6b23-4868-ae9e-d505ba10d48d"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "OpenAI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "89e15571-7382-49c7-a7b6-9bce0e03b28e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "9b9b4987b0e23c1527d9352ed7fa09c41306f451771c0231fe736fddcdc3b827"
+  },
+  "id": "YnXjUjJgREvSjkgM",
+  "tags": []
+}

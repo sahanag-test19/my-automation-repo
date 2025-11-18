@@ -1,0 +1,242 @@
+{
+  "name": "SG-Broken links(404)",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -608,
+        -16
+      ],
+      "id": "c5ac4623-c502-4e75-a408-8d4e38699070",
+      "name": "When chat message received",
+      "webhookId": "d22fd9c1-2ccb-453c-9c1f-b9767b598b46"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "322cd364-6388-4841-ad13-7c39cbf051cc",
+              "leftValue": "={{$json.statusCode}}",
+              "rightValue": 404,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "80eb0c64-2578-4d80-bcf2-dde44d717419",
+              "leftValue": "",
+              "rightValue": "=",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        352,
+        -16
+      ],
+      "id": "40186a9c-84f7-450a-bfbe-1b406e4861dc",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "sendTo": "sahana.g@position2.com",
+        "subject": "Broken Link Found",
+        "emailType": "text",
+        "message": "=Found Broken link (404): \nURL: {{ $('Split Out').item.json.url }} \n\n\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        624,
+        -176
+      ],
+      "id": "713a6822-e371-4a09-ba4e-cf39e90f8417",
+      "name": "Gmail",
+      "webhookId": "0250b67c-15a5-4fc1-a3ab-6c018c3cdb08",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "I4CtXJFj5482cwod",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        80,
+        -16
+      ],
+      "id": "36e9aa81-121a-4f3c-8b82-1e6f64586df0",
+      "name": "HTTP Request2",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "data",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        -160,
+        -16
+      ],
+      "id": "57ca1e1b-6af7-4a13-ab56-ad41d28fec66",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"data\": [\n    { \"url\": \"https://www.greatlakesfamilydentalgroup.com/dental-payment-options\" },\n    { \"url\": \"https://www.greatlakesfamilydentalgroup.com/about-us\" },\n    { \"url\": \"https://www.greatlakesfamilydentalgroup.com/dental-offices/mi/almont\" },\n    { \"url\": \"https://www.greatlakesfamilydentalgroup.com/dental-services/crowns-bridges\" },\n    { \"url\": \"https://www.greatlakesfamilydentalgroup.com/dental-payment-options\" },\n    { \"url\": \"https://www.greatlakesfamilydentalgroup.com/resources/articles/dental-care-definitions\" },\n    { \"url\": \"https://www.greatlakesfamilydentalgroup.com/dental-offices/mi/saginawh\" },\n    { \"url\": \"https://www.greatlakesfamilydentalgroup.com/\" }\n\n  ]\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -384,
+        -16
+      ],
+      "id": "367549a4-b436-4944-b085-c791ec87b954",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "sendTo": "sahana.g@position2.com",
+        "subject": "There are no broken links",
+        "emailType": "text",
+        "message": "=There are no broken links",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        624,
+        128
+      ],
+      "id": "763e746e-53b0-4bb4-9263-38de85312b9b",
+      "name": "Gmail1",
+      "webhookId": "8ee3c79e-fcaf-4ade-b431-063f10fdae1a",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "I4CtXJFj5482cwod",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Gmail",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gmail1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail": {
+      "main": [
+        []
+      ]
+    },
+    "HTTP Request2": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "8b9b9c87-0fd1-4ab8-a84c-6a96b52110d6",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "9b9b4987b0e23c1527d9352ed7fa09c41306f451771c0231fe736fddcdc3b827"
+  },
+  "id": "Td3yGMc3zQjw5iLp",
+  "tags": []
+}
